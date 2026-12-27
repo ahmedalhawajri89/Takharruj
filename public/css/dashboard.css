@@ -6188,17 +6188,6 @@ button.ms-check:hover { border-color: var(--ds-accent); }
 .import-report-list li + li { border-top: 1px solid var(--ds-border); }
 .import-report-list b { display: inline-block; min-width: 64px; margin-inline-end: 8px; color: var(--ds-ink); }
 
-/* ==================== 19i) صفحات الخطأ ==================== */
-.error-code {
-    margin: 0 0 4px;
-    font-family: var(--ds-font-display);
-    font-size: 44px;
-    font-weight: 800;
-    line-height: 1;
-    color: var(--ds-border-strong);
-    font-variant-numeric: tabular-nums;
-}
-
 .withdraw-note { margin: 0 0 10px; font-size: 12.5px; line-height: 1.8; color: var(--ds-ink-mute); }
 
 /* ==================== 19j) بطاقات المشروع: رؤوس وملفات ====================
@@ -10461,7 +10450,7 @@ form.is-uploading .file-drop, form.is-uploading input[type="file"] + label { poi
 }
 
 /* ==================== صفحة الدخول ====================
-   الدخول واسترجاع كلمة السر؛ صفحات الأخطاء على ‎.login-card‎ كما هي.
+   الدخول واسترجاع كلمة السر.
    نصفان: طريق المشروع بمحطّاته وشخصياته، ثم نموذج الحساب.
    على الجوال يصير الطريق خطاً واحداً تقف عليه الشخصيات فوق النموذج. */
 .auth-body.lg-page { display: block; min-height: 100vh; min-height: 100svh; padding: 16px; background: var(--ds-surface); }
@@ -10612,4 +10601,55 @@ button.rd-role:disabled:not(.is-busy) { opacity: .5; }
 @media (prefers-reduced-motion: reduce) {
     .lg-sign, .rd-stop, .rd-done, button.rd-role .rd-who { animation: none !important; }
     .rd-done { transition: none; }
+}
+
+/* ==================== 19i) صفحات الخطأ ====================
+   errors/_page.blade.php: طريق صفحة الدخول مقطوعاً، ورقم الخطأ في الفجوة. */
+.auth-body.er-page { --road: 44px; display: flex; flex-direction: column; min-height: 100vh; min-height: 100svh; padding: 24px 0 0; overflow-x: hidden; background: var(--ds-brand-100); }
+.er-brand { align-self: flex-start; margin-inline: 32px; }
+.er-say { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 24px; text-align: center; animation: auth-rise .6s var(--ds-ease) .1s backwards; }
+.er-say h1 { margin: 0 0 12px; font-family: var(--ds-font-display); font-size: clamp(28px, 4vw, 48px); font-weight: 800; line-height: 1.35; letter-spacing: 0; color: var(--ds-brand-950); text-wrap: balance; }
+.er-say p { max-width: 46ch; margin: 0 0 32px; font-size: 17px; line-height: 1.8; color: var(--ds-brand-900); text-wrap: pretty; }
+.er-go.btn-login { width: auto; min-width: 220px; height: 54px; padding: 0 32px; border-radius: var(--ds-radius-md); font-size: 16px; }
+.er-go:focus-visible { outline: 2px solid var(--ds-brand-600); outline-offset: 3px; }
+
+.er-road { flex: none; align-self: stretch; width: 100%; display: flex; align-items: flex-end; gap: clamp(8px, 2vw, 32px); padding: 120px 0 clamp(48px, 12vh, 120px); }
+.er-side { position: relative; flex: 1; min-width: 0; height: var(--road); margin-inline-end: 40px; border-block: 2px solid var(--ds-brand-300); background: var(--ds-surface); }
+.er-side.is-far { margin-inline: 40px 0; }
+.er-side::before { content: ""; position: absolute; top: 50%; inset-inline: 0; height: 8px; margin-top: -4px; background: var(--ds-brand-600); transform-origin: right; animation: er-draw 1.7s linear .2s backwards; }
+[dir="ltr"] .er-side::before { transform-origin: left; }
+.er-side.is-far::before { height: 3px; margin-top: -1.5px; background: repeating-linear-gradient(90deg, var(--ds-brand-300) 0 3px, transparent 3px 14px); animation: none; }
+@keyframes er-draw { from { transform: scaleX(0); } }
+/* الحافة المكسورة خارج نهاية القطعة، فوق حدّيها */
+.er-edge { position: absolute; top: -2px; inset-inline-end: -43px; width: 44px; height: var(--road); overflow: visible; }
+.er-edge path { fill: var(--ds-surface); stroke: var(--ds-brand-300); stroke-width: 2; stroke-linejoin: round; }
+[dir="rtl"] .is-near .er-edge, [dir="ltr"] .is-far .er-edge { transform: scaleX(-1); }
+.is-far .er-edge { inset-inline: -43px auto; }
+.er-code { flex: none; margin-bottom: -.16em; font-family: var(--ds-font-display); font-size: clamp(76px, 15vw, 210px); font-weight: 800; line-height: 1; letter-spacing: -.02em; color: var(--ds-brand-600); font-variant-numeric: tabular-nums; }
+/* الطالب يمشي من طرف الشاشة ويقف عند القطع */
+.er-walk { position: absolute; bottom: 14px; inset-inline-start: calc(100% - 64px); --h: 112px; animation: er-walk 1.7s linear .2s backwards; }
+@keyframes er-walk { from { inset-inline-start: -80px; } }
+.er-walk .rd-who { height: var(--h); }
+[dir="rtl"] .er-walk use { transform: scaleX(-1); }
+.er-cap { position: absolute; bottom: 16px; inset-inline-end: 14%; width: 84px; }
+@media (max-width: 575.98px) {
+    .auth-body.er-page { --road: 36px; padding-top: 16px; }
+    .er-brand { margin-inline: 16px; }
+    .er-road { gap: 4px; padding-top: 96px; }
+    .er-side { margin-inline-end: 30px; }
+    .er-side.is-far { margin-inline: 30px 0; }
+    .er-edge { width: 36px; inset-inline-end: -35px; }
+    .is-far .er-edge { inset-inline: -35px auto; }
+    .er-walk { --h: 92px; bottom: 11px; inset-inline-start: calc(100% - 46px); }
+    .er-cap { width: 52px; inset-inline-end: 8px; }
+    .er-go.btn-login { width: 100%; max-width: 360px; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .er-say, .er-side::before, .er-walk { animation: none; }
+}
+/* شاشة قصيرة (جوال بالعرض): أقلّ فراغاً، والصفحة تُمرَّر */
+@media (max-height: 600px) {
+    .er-say { padding-block: 12px; }
+    .er-say p { margin-bottom: 20px; }
+    .er-road { padding: 84px 0 24px; }
 }
