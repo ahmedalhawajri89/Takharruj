@@ -26,7 +26,7 @@
                             <span class="activity-text">{{ $event['text'] }}</span>
                             <span class="activity-meta">
                                 @if ($showProject)
-                                    {{ $event['project']->title }} ·
+                                    <bdi>{{ $event['project']->title }}</bdi> ·
                                 @endif
                                 <time datetime="{{ $event['at']->toIso8601String() }}">{{ $event['at']->diffForHumans() }}</time>
                             </span>

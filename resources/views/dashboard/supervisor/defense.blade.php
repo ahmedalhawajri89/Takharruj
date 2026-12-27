@@ -187,7 +187,7 @@
                 <header class="dsv-card-head"><span><i class="ti ti-calendar-event" aria-hidden="true"></i> {{ __('الموعد') }}</span></header>
                 <dl class="dsv-facts">
                     <div><dt>{{ __('التاريخ') }}</dt><dd>{{ $defense->starts_at->translatedFormat('l j F Y') }}</dd></div>
-                    <div><dt>{{ __('الوقت') }}</dt><dd dir="ltr">{{ $defense->starts_at->format('H:i') }}، {{ $defense->endsAt()->format('H:i') }}</dd></div>
+                    <div><dt>{{ __('الوقت') }}</dt><dd dir="ltr">{{ $defense->starts_at->format('H:i') }} - {{ $defense->endsAt()->format('H:i') }}</dd></div>
                     <div><dt>{{ __('المكان') }}</dt><dd><i class="ti {{ $defense->mode_icon }}" aria-hidden="true"></i> {{ $defense->place_label }}</dd></div>
                     @if ($defense->room?->location)
                         <div><dt>{{ __('القاعة') }}</dt><dd>{{ $defense->room->location }}</dd></div>

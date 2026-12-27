@@ -218,7 +218,7 @@
                                 <span class="sp-type-name">{{ $type->name }}</span>
                                 <span class="sp-type-size" title="{{ __('حجم الفريق') }}">
                                     <i class="ti ti-users" aria-hidden="true"></i>
-                                    {{ $type->min }}, {{ $type->max }}
+                                    <bdi dir="ltr">{{ $type->min }} - {{ $type->max }}</bdi>
                                 </span>
                                 <span class="sp-type-count">{{ __(':n مشروع', ['n' => $type->current_count]) }}</span>
                             </div>

@@ -283,7 +283,7 @@
                                                 <span class="df-block-body">
                                                     <b>{{ $d->project->title }}</b>
                                                     <small>
-                                                        <span><i class="ti ti-clock" aria-hidden="true"></i><bdi dir="ltr">{{ $d->starts_at->format('H:i') }}, {{ $d->endsAt()->format('H:i') }}</bdi></span>
+                                                        <span><i class="ti ti-clock" aria-hidden="true"></i><bdi dir="ltr">{{ $d->starts_at->format('H:i') }} - {{ $d->endsAt()->format('H:i') }}</bdi></span>
                                                         <span><i class="ti ti-map-pin" aria-hidden="true"></i>{{ $d->place_label }}</span>
                                                         @if ($d->project->presentation)
                                                             <span class="df-slides-mark" title="{{ __('رفع الفريق العرض التقديمي') }}"><i class="ti ti-presentation-analytics" aria-hidden="true"></i>{{ __('العرض جاهز') }}</span>
@@ -616,7 +616,7 @@
                                                 <input type="hidden" name="items[{{ $pid }}][{{ $k }}]" value="{{ $v }}">
                                             @endforeach
                                         </td>
-                                        <td>{{ $x['starts_at']->translatedFormat('l j F') }}<small dir="ltr">{{ $x['starts_at']->format('H:i') }}, {{ $x['starts_at']->copy()->addMinutes($x['duration_minutes'])->format('H:i') }}</small></td>
+                                        <td>{{ $x['starts_at']->translatedFormat('l j F') }}<small dir="ltr">{{ $x['starts_at']->format('H:i') }} - {{ $x['starts_at']->copy()->addMinutes($x['duration_minutes'])->format('H:i') }}</small></td>
                                         <td>{{ $x['room'] }}</td>
                                         <td>{{ $x['examiner'] }}@if ($x['same_specialize'])<small>{{ __('من تخصص المشروع') }}</small>@endif</td>
                                     </tr>

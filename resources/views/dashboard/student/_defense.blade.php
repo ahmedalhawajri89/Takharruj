@@ -43,7 +43,7 @@
             </div>
             <div class="sdf-when-body">
                 <strong>{{ $defense->starts_at->translatedFormat('l j F Y') }}</strong>
-                <span dir="ltr" class="sdf-range">{{ $defense->starts_at->format('H:i') }}, {{ $defense->endsAt()->format('H:i') }}</span>
+                <span dir="ltr" class="sdf-range">{{ $defense->starts_at->format('H:i') }} - {{ $defense->endsAt()->format('H:i') }}</span>
                 <span class="sdf-dur">{{ __(':n دقيقة', ['n' => $defense->duration_minutes]) }}</span>
                 @unless ($ended || $live)
                     <span class="sdf-countdown" data-countdown="{{ $defense->starts_at->toIso8601String() }}" aria-live="polite"></span>

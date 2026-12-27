@@ -4782,6 +4782,11 @@ a.app-toast-body:hover .app-toast-title { color: var(--tone); }
         font-size: 15px;
     }
     .crumb-current { display: none; }
+    /* الإنجليزية: قاعدة قلب الأسهم تعيد إظهار الفاصل، والاسم الأطول يُقصّ
+       بنقاط بدل أن يدخل تحت زرّ البحث */
+    .crumb .crumb-sep.ti { display: none; }
+    .crumb { overflow: hidden; }
+    .crumb-link { display: block; overflow: hidden; text-overflow: ellipsis; }
 }
 
 /* ---- البحث في الوسط ---- */
@@ -7538,6 +7543,10 @@ a.team-assign-btn { text-decoration: none; }
 @media (max-width: 575.98px) {
     .role-board { grid-template-columns: 1fr 1fr; gap: 8px; }
     .role-card { min-height: 0; padding: 12px; }
+    .role-card-head { gap: 8px; }
+    .role-card-icon { width: 30px; height: 30px; border-radius: 9px; font-size: 16px; }
+    .role-card-title b { font-size: 12.5px; }
+    .role-assign-btn { padding-block: 8px; }
     .role-card.is-add { grid-column: 1 / -1; }
     .roster-row { padding: 12px 14px; }
     /* الجوال: القائمة لوح من الأسفل */
@@ -9779,6 +9788,8 @@ a.df-slot { text-decoration: none; color: inherit; }
 .sdf-date span { font-size: 12px; opacity: .9; margin-top: 3px; }
 .sdf-when-body { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
 .sdf-when-body strong { font-size: 14.5px; color: var(--ds-ink); }
+/* btn-sm من Tabler ارتفاعه 20px: أصغر من أن يُضغط */
+.sdf-slides-actions .btn-sm, .sdf-cal .btn-sm { padding: 7px 14px; border-radius: 9px; font-size: 12.5px; }
 .sdf-range { font-size: 18px; font-weight: 800; color: var(--ds-accent-strong); font-variant-numeric: tabular-nums; text-align: start; }
 .sdf-dur { font-size: 12px; color: var(--ds-ink-mute); }
 .sdf-countdown { margin-top: 4px; align-self: flex-start; padding: 2px 10px; border-radius: 99px; background: var(--ds-surface); border: 1px solid var(--ds-brand-100); font-size: 12px; font-weight: 700; color: var(--ds-accent-strong); }
@@ -10302,7 +10313,7 @@ form.is-uploading .file-drop, form.is-uploading input[type="file"] + label { poi
 .demo-chip { padding: 3px 12px; border: 1px solid var(--ds-brand-200); border-radius: 999px; background: var(--ds-surface); color: var(--ds-accent-strong); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
 .demo-chip:hover { border-color: var(--ds-brand-600); }
 .demo-chip.is-on { background: var(--ds-brand-600); border-color: var(--ds-brand-600); color: #fff; cursor: default; }
-@media (max-width: 640px) { .demo-bar { padding: 7px 12px; } .demo-bar-note { font-size: 11.5px; } }
+@media (max-width: 640px) { .demo-chip { padding-block: 7px; } .demo-bar { padding: 7px 12px; } .demo-bar-note { font-size: 11.5px; } }
 @media (prefers-reduced-motion: reduce) { .demo-role:hover { transform: none; } }
 
 /* ==================== لحظة التخرّج ====================
@@ -10652,4 +10663,14 @@ button.rd-role:disabled:not(.is-busy) { opacity: .5; }
     .er-say { padding-block: 12px; }
     .er-say p { margin-bottom: 20px; }
     .er-road { padding: 84px 0 24px; }
+}
+
+/* الجوال: أزرار btn-sm (20px في Tabler) بارتفاع يُضغط بالإصبع، وسهم قائمة
+   المستخدم يُخفى على الأضيق ليتّسع اسم صفحة الرجوع */
+@media (max-width: 767.98px) {
+    .btn-sm:not(.btn-icon) { min-height: 34px; padding: 6px 12px; border-radius: 9px; }
+}
+@media (max-width: 400px) {
+    .topbar .navbar-nav .ti-chevron-down { display: none; }
+    .sp-metric-top { flex-wrap: wrap; }
 }
