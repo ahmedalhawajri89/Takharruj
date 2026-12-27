@@ -441,7 +441,7 @@
     "الفصل الأول": "First semester",
     "الفصل الثاني": "Second semester",
     "الفصل الصيفي": "Summer semester",
-    "جرّب المنصّة بنقرة، بلا تسجيل": "Try the platform in one click, no sign-up",
+    "جرّب المنصّة بنقرة، بلا تسجيل": "Try it in one click, no sign-up",
     "جرّب كطالب": "Try as a student",
     "جرّب كمشرف": "Try as a supervisor",
     "جرّب كمسؤول": "Try as an admin",
@@ -478,5 +478,10 @@
     "ابدأ الآن": "Get started",
     "تخطَّ": "Skip",
     ":n من :total": ":n of :total",
-    "جولة تعريفية": "Welcome tour"
+    "جولة تعريفية": "Welcome tour",
+    "اختر دوراً وتجوّل في لوحته ببيانات تجريبية.": "Pick a role and look around its dashboard with sample data.",
+    "أو ادخل بحسابك": "Or sign in to your account",
+    "سنفتح لك لوحتك حسب دورك.": "We’ll open the right dashboard for your role.",
+    "زر الأحرف الكبيرة (Caps Lock) مفعّل.": "Caps Lock is on.",
+    "ليس لديك حساب؟ إدارة القسم هي من تنشئ الحسابات.": "No account? Your department creates them."
 }
