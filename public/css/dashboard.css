@@ -1156,7 +1156,7 @@ label.btn { cursor: pointer; margin: 0; }
     color: var(--ds-ink);
 }
 .term-switch-arrow {
-    align-self: center;
+    align-self: stretch;
     padding: 0 10px;
     font-size: 19px;
     color: var(--ds-ink-mute);
@@ -8284,7 +8284,7 @@ details.pg-desc[open] .pg-desc-preview, details.pg-desc[open] .pg-desc-more { di
 /* الجوال: الخلاصة (الإنجاز والتقييم) أولاً، ثم العمل، ثم الفريق والتفاصيل —
    لا أربع بطاقات قبل أن تصل المراحل */
 @media (max-width: 991.98px) {
-    .pg-layout { display: flex; flex-direction: column; gap: 16px; }
+    .pg-layout { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
     .pg-side { display: contents; }
     .pg-side > .pg-card { order: 3; }
     .pg-side > .pg-card.is-summary { order: 1; }
@@ -8373,7 +8373,7 @@ details.pg-desc[open] .pg-desc-preview, details.pg-desc[open] .pg-desc-more { di
 .ed-field .form-control[dir="ltr"] { text-align: left; }
 .ed-hint { margin-top: 5px; font-size: 11.5px; color: var(--ds-ink-mute); }
 /* الحقل الذي تغيّر: نقطة بجانب اسمه وحدّ بلون العلامة */
-.ed-changed-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--ds-brand-600); opacity: 0; transform: scale(.4); transition: opacity var(--ds-dur-fast) var(--ds-ease), transform var(--ds-dur-fast) var(--ds-ease); }
+.ed-changed-dot { order: 1; width: 6px; height: 6px; border-radius: 50%; background: var(--ds-brand-600); opacity: 0; transform: scale(.4); transition: opacity var(--ds-dur-fast) var(--ds-ease), transform var(--ds-dur-fast) var(--ds-ease); }
 .ed-field.is-changed .ed-changed-dot { opacity: 1; transform: none; }
 .ed-field.is-changed .form-control:not(.is-invalid),
 .ed-field.is-changed .form-select:not(.is-invalid) { border-color: var(--ds-brand-300); background-color: var(--ds-brand-50); }
@@ -10673,4 +10673,22 @@ button.rd-role:disabled:not(.is-busy) { opacity: .5; }
 @media (max-width: 400px) {
     .topbar .navbar-nav .ti-chevron-down { display: none; }
     .sp-metric-top { flex-wrap: wrap; }
+}
+
+/* عنوان النافذة حين ينزل إلى سطرين كان يلتصق بحافتيها */
+.modal-header { padding-block: 12px; }
+/* قاعدة قلب الأسهم (LTR) تجعله inline-block فيطلع إلى الأعلى */
+.term-switch .term-switch-arrow.ti { display: grid; }
+@media (max-width: 767.98px) {
+    /* أقلّ من 16px يجعل iPhone يكبّر الصفحة عند لمس الحقل */
+    input:not([type="checkbox"]):not([type="radio"]), select, textarea { font-size: 16px !important; }
+    .stage-suggest-chip, .role-idea { padding-block: 7px; }
+    /* زرّ الإغلاق في الدرج: الرسم كما هو ومساحة اللمس أكبر */
+    .offcanvas .btn-close { position: relative; }
+    .offcanvas .btn-close::after { content: ""; position: absolute; inset: -12px; }
+}
+
+/* الإشعارات على الجوال: القائمة بعرض الشاشة بدل أن تخرج عن طرفها */
+@media (max-width: 575.98px) {
+    .notif-menu.show { position: fixed !important; inset: 64px 12px auto !important; width: auto; max-width: none; transform: none !important; }
 }

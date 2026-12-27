@@ -11,7 +11,7 @@
     @php
         $inUse = $types->where('projects_count', '>', 0)->count();
         $count = $types->count();
-        $subtitle = __('تخصص :name', ['name' => $specialize->name]);
+        $subtitle = __('تخصص :name', ['name' => "\u{2068}" . $specialize->name . "\u{2069}"]); // معزول: لا يقلب ما بعده
         if ($count) {
             $subtitle .= ' · ' . $count . ' ' . ($count == 1 ? __('نوع') : ($count == 2 ? __('نوعان') : __('أنواع')));
         }

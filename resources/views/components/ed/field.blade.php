@@ -23,7 +23,7 @@
 
 <div class="ed-field {{ $wide ? 'is-wide' : '' }}" data-ed-wrap="{{ $name }}">
     <label for="{{ $prefix }}-{{ $name }}" class="form-label {{ $required ? 'required' : '' }}">
-        {{ $label }}
+        {!! e($label, false) !!}
         <span class="ed-changed-dot" title="{{ __('تغيّر') }}" aria-hidden="true"></span>
     </label>
     @if (trim($slot) !== '')
@@ -40,6 +40,6 @@
     @if ($invalid)
         <div class="invalid-feedback d-block">{{ $errors->first($name) }}</div>
     @elseif ($hint)
-        <div class="ed-hint">{{ $hint }}</div>
+        <div class="ed-hint">{!! e($hint, false) !!}</div>
     @endif
 </div>

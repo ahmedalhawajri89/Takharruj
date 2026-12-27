@@ -29,7 +29,7 @@
                         </li>
                         <li class="is-keep">
                             <i class="ti ti-circle-check" aria-hidden="true"></i>
-                            {!! __(':students و:supervisors يبقون كما هم', ['students' => '<b><span id="archive-students">0</span> ' . e(__('طالباً')) . '</b>', 'supervisors' => '<b><span id="archive-supervisors">0</span> ' . e(__('مشرفاً')) . '</b>']) !!}
+                            <span>{!! __(':students و:supervisors يبقون كما هم', ['students' => '<b><span id="archive-students">0</span> ' . e(__('طالباً')) . '</b>', 'supervisors' => '<b><span id="archive-supervisors">0</span> ' . e(__('مشرفاً')) . '</b>']) !!}</span>
                         </li>
                         <li class="is-keep">
                             <i class="ti ti-circle-check" aria-hidden="true"></i>

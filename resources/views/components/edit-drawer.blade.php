@@ -36,7 +36,7 @@
 
         <header class="ed-head">
             <div class="ed-head-top">
-                <h2 class="ed-title" id="{{ $id }}-title">{{ $title }}</h2>
+                <h2 class="ed-title" id="{{ $id }}-title">{!! e($title, false) !!}</h2>
                 <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="{{ __('إغلاق') }}"></button>
             </div>
 

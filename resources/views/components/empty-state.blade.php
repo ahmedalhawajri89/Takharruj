@@ -48,9 +48,10 @@
             <span class="empty-badge"><i class="ti {{ $icon }}"></i></span>
         </div>
     @endif
-    <p class="empty-title h3 mt-3">{{ $title }}</p>
+    {{-- النص يصل من title="{{ … }}" مهرَّباً، فلا يُهرَّب مرّتين (كما في page-header) --}}
+    <p class="empty-title h3 mt-3">{!! e($title, false) !!}</p>
     @if ($text)
-        <p class="empty-subtitle text-secondary">{{ $text }}</p>
+        <p class="empty-subtitle text-secondary">{!! e($text, false) !!}</p>
     @endif
     @isset($action)
         <div class="empty-action mt-3">

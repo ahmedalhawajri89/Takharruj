@@ -196,7 +196,7 @@
                         {{-- كان خياراً فارغاً بلا تسمية، والمشرف الحالي غير محدَّد،
                              فلا يُعرف معنى ترك الحقل فارغاً --}}
                         <select class="form-select" name="supervisor_id" id="supervisor_id">
-                            <option value="">، {{ __('إبقاء المشرف الحالي (:name)', ['name' => $project->supervisor->name ?: __('بلا مشرف')]) }}</option>
+                            <option value="">{{ __('إبقاء المشرف الحالي (:name)', ['name' => $project->supervisor->name ?: __('بلا مشرف')]) }}</option>
                             {{-- كانت أسماء مجرّدة: تنقل مجموعة إلى مشرف
                                  بلا أن تعرف إن كان يحمل واحدة أو ستّاً،
                                  أو إن كان قد تجاوز حدّه أصلاً --}}
@@ -318,8 +318,7 @@
                         appConfirm({
                             tone: 'warning',
                             title: @json(__('تجاوز حدّ الفريق')),
-                            text: @json(__('سيصبح عدد أعضاء الفريق :total وهو أكبر من الحد الأقصى (:max).')).replace(':total', total).replace(':max', max) + '
-' +
+                            text: @json(__('سيصبح عدد أعضاء الفريق :total وهو أكبر من الحد الأقصى (:max).')).replace(':total', total).replace(':max', max) + '\n' +
                                 @json(__('هل تريد المتابعة كاستثناء إداري؟')),
                             ok: @json(__('متابعة كاستثناء')),
                         }).then(function (yes) {

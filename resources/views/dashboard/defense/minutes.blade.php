@@ -102,6 +102,17 @@
             .mn-bar-long { display: none; }
             .mn-bar small { font-size: 11px; }
         }
+        /* الجوال: التذييل تحت التواقيع، والجدول يُقرأ دون سحب */
+        @media screen and (max-width: 600px) {
+            .mn-page { padding-bottom: 20px; }
+            .mn-foot { position: static; flex-wrap: wrap; margin-top: 24px; }
+            table { min-width: 0; }
+            th, td { padding: 8px 6px; }
+            thead th { white-space: normal; font-size: 11px; }
+            td.mn-num { width: 58px; }
+            td.mn-weight { width: 48px; }
+            td.mn-sign { width: 60px; }
+        }
         @page { size: A4; margin: 0; }
         @media print {
             body { background: #fff; }
