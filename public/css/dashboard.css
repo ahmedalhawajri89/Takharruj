@@ -10460,124 +10460,156 @@ form.is-uploading .file-drop, form.is-uploading input[type="file"] + label { poi
     .tour-pop.is-in .tour-body, .tour-pop.is-in .tour-who, .tour.is-leaving { animation: none; }
 }
 
-/* ==================== بطاقة الدخول ====================
-   login/login.blade.php وحدها؛ صفحات الاسترجاع على ‎.login-card‎ كما هي.
-   في النسخة التجريبية لوحان: أدوار بشخصيات المنصّة، ثم نموذج الحساب.
-   وبلا تجربة يبقى النموذج وحده في بطاقة ضيّقة. */
-.lg-page { padding: 32px 24px; }
-.lg-col { position: relative; z-index: 1; width: 100%; max-width: 420px; }
-.lg-col.has-demo { max-width: 900px; }
-.lg-card {
-    background: var(--ds-surface);
-    border: 1px solid var(--ds-border);
-    border-radius: var(--ds-radius-xl);
-    box-shadow: 0 1px 2px rgba(9, 9, 11, .04), 0 24px 56px -28px rgba(9, 9, 11, .26);
-    overflow: hidden;
-    animation: auth-rise .6s var(--ds-ease) .1s backwards;
-}
-.lg-top { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; border-bottom: 1px solid var(--ds-border); }
-.lg-brand { display: inline-flex; align-items: center; gap: 12px; color: var(--ds-ink); text-decoration: none; border-radius: var(--ds-radius-sm); }
+/* ==================== صفحة الدخول ====================
+   الدخول واسترجاع كلمة السر؛ صفحات الأخطاء على ‎.login-card‎ كما هي.
+   نصفان: طريق المشروع بمحطّاته وشخصياته، ثم نموذج الحساب.
+   على الجوال يصير الطريق خطاً واحداً تقف عليه الشخصيات فوق النموذج. */
+.auth-body.lg-page { display: block; min-height: 100vh; min-height: 100svh; padding: 16px; background: var(--ds-surface); }
+.lg-wrap { width: 100%; max-width: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(400px, 1fr); grid-template-rows: auto 1fr auto; min-height: calc(100vh - 32px); min-height: calc(100svh - 32px); column-gap: 16px; }
+.lg-scene { grid-column: 1; grid-row: 1 / -1; }
+.lg-top, .lg-sign, .lg-foot { grid-column: 2; }
+.lg-top { grid-row: 1; display: flex; align-items: center; justify-content: space-between; padding: 8px 24px; }
+.lg-brand { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; color: var(--ds-ink); text-decoration: none; border-radius: var(--ds-radius-sm); }
 .lg-top .auth-lang { height: 44px; padding: 0 16px; }
 
-.lg-sign { padding: 32px; }
-.lg-sign h1, .lg-demo h2 { margin: 0 0 4px; font-family: var(--ds-font-display); font-size: 22px; font-weight: 800; line-height: 1.4; letter-spacing: 0; color: var(--ds-ink); }
-.lg-lead, .lg-demo-lead { margin: 0 0 24px; font-size: 14px; line-height: 1.7; color: var(--ds-ink-mute); }
-
+/* ---- النموذج ---- */
+.lg-sign { grid-row: 2; align-self: center; justify-self: center; width: 100%; max-width: 432px; padding: 24px; animation: auth-rise .6s var(--ds-ease) .1s backwards; }
+.lg-sign h1 { margin: 0 0 4px; font-family: var(--ds-font-display); font-size: 30px; font-weight: 800; line-height: 1.35; letter-spacing: 0; color: var(--ds-ink); }
+.lg-lead { margin: 0 0 32px; font-size: 15px; line-height: 1.7; color: var(--ds-ink-mute); }
 .lg-field { margin-bottom: 16px; }
-.lg-page .form-label { font-size: 13.5px; color: var(--ds-ink-soft); }
+.lg-page .form-label { font-size: 14px; color: var(--ds-ink-soft); }
 .lg-input { position: relative; }
-.lg-input > .ti { position: absolute; z-index: 1; inset-inline-start: 16px; top: 50%; transform: translateY(-50%); font-size: 19px; color: var(--ds-ink-mute); pointer-events: none; transition: color var(--ds-dur-fast) ease; }
+.lg-input > .ti { position: absolute; z-index: 1; inset-inline-start: 16px; top: 50%; transform: translateY(-50%); font-size: 20px; color: var(--ds-ink-mute); pointer-events: none; transition: color var(--ds-dur-fast) ease; }
 .lg-input:focus-within > .ti { color: var(--ds-brand-600); }
 /* 16px: دونها يكبّر آيفون الصفحة عند لمس الحقل */
-.lg-page .form-control { height: 50px; padding-inline: 48px 16px; border-radius: var(--ds-radius-md); font-size: 16px; background-image: none; }
-.lg-page #password { padding-inline-end: 52px; }
-.lg-page .toggle-password { inset-inline-end: 3px; width: 44px; height: 44px; color: var(--ds-ink-mute); font-size: 19px; }
+.lg-page .form-control { height: 54px; padding-inline: 48px 16px; border-radius: var(--ds-radius-md); font-size: 16px; background-image: none; }
+.lg-page .form-control[type="password"], .lg-page #password { padding-inline-end: 52px; }
+/* البريد LTR في صفحة عربية: الأيقونة تبقى جهة بداية الصفحة */
+[dir="rtl"] .lg-page .form-control[dir="ltr"] { padding: 0 48px 0 16px; text-align: right; }
+.lg-page .toggle-password { inset-inline-end: 5px; width: 44px; height: 44px; color: var(--ds-ink-mute); font-size: 20px; }
 .lg-page .toggle-password:focus-visible { outline: 2px solid var(--ds-brand-600); outline-offset: -4px; }
 .lg-error, .lg-caps { margin: 8px 0 0; font-size: 13px; line-height: 1.6; color: #9f1239; }
 .lg-caps { color: var(--ds-ink-soft); }
-.lg-page .btn-login { height: 50px; margin-top: 8px; border-radius: var(--ds-radius-md); font-size: 16px; }
+.lg-page .btn-login { height: 54px; margin-top: 8px; border-radius: var(--ds-radius-md); font-size: 16px; }
 .lg-page .btn-login:focus-visible { outline: 2px solid var(--ds-brand-600); outline-offset: 2px; }
 .lg-page .btn-login.is-busy { opacity: .85; }
 .lg-forgot { margin: 4px 0 0; text-align: center; }
 .lg-forgot a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; font-size: 14px; font-weight: 600; color: var(--ds-brand-700); }
-.lg-note { margin: 4px 0 0; padding-top: 16px; border-top: 1px solid var(--ds-border); font-size: 13px; line-height: 1.7; text-align: center; color: var(--ds-ink-mute); }
-
-.lg-foot { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 16px; padding: 8px 8px 0; }
+.lg-note { margin: 8px 0 0; padding-top: 16px; border-top: 1px solid var(--ds-border); font-size: 13.5px; line-height: 1.7; text-align: center; color: var(--ds-ink-mute); }
+form + .lg-note { margin-top: 24px; }
+.lg-or { display: none; }
+.lg-foot { grid-row: 3; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0 16px; padding: 0 24px; }
 .lg-foot p { margin: 0; font-size: 12.5px; color: var(--ds-ink-mute); }
 .lg-foot .auth-back { margin: 0; min-height: 44px; }
 
-/* ---- لوح التجربة ---- */
-.lg-demo { margin: 0; padding: 32px; border: 0; border-radius: 0; background: var(--ds-accent-soft) radial-gradient(rgba(37, 99, 235, .16) 1px, transparent 1.2px) 0 0 / 20px 20px; }
-.lg-demo { display: flex; flex-direction: column; }
-.lg-demo h2 { text-wrap: balance; }
-.lg-roles { flex: 1; display: grid; grid-auto-rows: 1fr; gap: 12px; }
-.lg-roles form { display: flex; margin: 0; }
-.lg-role {
-    --who: var(--ds-brand-100);
-    width: 100%; min-height: 96px;
-    display: flex; align-items: center; gap: 16px;
-    padding: 0; padding-inline-end: 16px;
-    border: 1px solid var(--ds-brand-200); border-radius: var(--ds-radius-lg);
-    background: var(--ds-surface); color: var(--ds-ink);
-    font: inherit; text-align: start; cursor: pointer; overflow: hidden;
-    transition: border-color var(--ds-dur-fast) ease, box-shadow var(--ds-dur) var(--ds-ease), opacity var(--ds-dur) ease;
-}
-.lg-role.is-supervisor { --who: #ccfbf1; }
-.lg-role.is-admin { --who: #ede9fe; }
-/* الشخصية تطلّ من حافة البطاقة، وتنهض حين يُختار دورها */
-.lg-who { flex: none; align-self: stretch; width: 92px; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; background: var(--who); }
-.lg-who svg { width: 72px; height: 86px; transform: translateY(12px); transition: transform .45s var(--ds-ease); }
-[dir="rtl"] .lg-who use { transform: scaleX(-1); }
-.lg-role-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
-.lg-role-text b { font-family: var(--ds-font-display); font-size: 17px; line-height: 1.3; }
-.lg-role-text small { font-size: 13px; line-height: 1.5; color: var(--ds-ink-mute); }
-.lg-go { flex: none; font-size: 20px; color: var(--ds-brand-600); transition: translate .45s var(--ds-ease); }
-.lg-role:hover, .lg-role:focus-visible { border-color: var(--ds-brand-600); box-shadow: 0 14px 28px -20px rgba(37, 99, 235, .8); }
-.lg-role:focus-visible { outline: 2px solid var(--ds-brand-600); outline-offset: 2px; }
-.lg-role:hover .lg-who svg, .lg-role:focus-visible .lg-who svg, .lg-role.is-busy .lg-who svg { transform: none; }
-.lg-role:hover .lg-go { translate: 4px 0; }
-[dir="rtl"] .lg-role:hover .lg-go { translate: -4px 0; }
-.lg-role:disabled { cursor: default; opacity: .5; }
-.lg-role.is-busy { opacity: 1; border-color: var(--ds-brand-600); }
-.lg-role.is-busy .lg-go { width: 20px; height: 20px; border: 2px solid var(--ds-brand-200); border-top-color: var(--ds-brand-600); border-radius: 50%; animation: lg-spin .7s linear infinite; }
-.lg-role.is-busy .lg-go::before { content: none; }
+/* ---- المشهد ---- */
+.lg-scene { position: relative; display: flex; flex-direction: column; margin: 0; padding: 48px; overflow: hidden; border: 0; border-radius: 24px; background: var(--ds-brand-100); }
+.lg-scene-head h2 { margin: 0 0 8px; font-family: var(--ds-font-display); font-size: clamp(26px, 2.5vw, 38px); font-weight: 800; line-height: 1.35; letter-spacing: 0; color: var(--ds-brand-950); text-wrap: balance; }
+.lg-scene-head p { margin: 0; font-size: 16px; line-height: 1.7; color: var(--ds-brand-900); }
+.lg-defs { position: absolute; width: 0; height: 0; }
+
+/* الطريق: صندوق بنسبة ثابتة، وكل ما فيه بنسبة عرضه (cqw) */
+.rd { container-type: inline-size; position: relative; width: min(100%, 820px, calc((100svh - 268px) * 1.2857)); aspect-ratio: 720 / 560; margin: auto; }
+.rd-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+[dir="ltr"] .rd-svg { transform: scaleX(-1); }
+.rd-svg path { fill: none; stroke-linecap: round; }
+.rd-edge { stroke: var(--ds-brand-300); stroke-width: 42; }
+.rd-base { stroke: var(--ds-surface); stroke-width: 38; }
+.rd-dash { stroke: var(--ds-brand-300); stroke-width: 3; stroke-dasharray: 2 14; }
+/* الأزرق يصل إلى الفريق، ويمتدّ أو يعود إلى محطّة من يُشار إليه */
+.rd { --fill: 66.4; }
+.rd:has(.is-student :is(.rd-role:hover, .rd-role:focus-visible)) { --fill: 26.3; }
+.rd:has(.is-supervisor :is(.rd-role:hover, .rd-role:focus-visible)) { --fill: 40.8; }
+.rd:has(.is-admin :is(.rd-role:hover, .rd-role:focus-visible)) { --fill: 93.9; }
+.rd-done { stroke: var(--ds-brand-600); stroke-width: 9; stroke-dasharray: 100 100; stroke-dashoffset: calc(100 - var(--fill)); transition: stroke-dashoffset .7s var(--ds-ease); animation: rd-draw 1.8s var(--ds-ease) .2s backwards; }
+@keyframes rd-draw { from { stroke-dashoffset: 100; } }
+
+/* المحطّة: القدمان على الطريق، والاسم تحته */
+.rd-stop { --h: 17cqw; position: absolute; inset-inline-start: var(--x); top: calc(var(--y) - var(--h) + .8cqw); margin: 0; translate: -50% 0; display: flex; flex-direction: column; align-items: center; animation: rd-in .55s var(--ds-ease) var(--d, .3s) backwards; }
+[dir="rtl"] .rd-stop { translate: 50% 0; }
+.rd-stop.is-supervisor { --d: .55s; }
+.rd-stop.is-team { --d: .85s; }
+.rd-stop.is-admin { --d: 1.15s; }
+.rd-stop.is-end { --d: 1.4s; top: calc(var(--y) - 5.6cqw); }
+@keyframes rd-in { from { opacity: 0; transform: translateY(14px); } }
+.rd-role { display: flex; flex-direction: column; align-items: center; gap: 3.2cqw; padding: 0; border: 0; border-radius: var(--ds-radius-lg); background: none; color: var(--ds-ink); font: inherit; }
+button.rd-role { cursor: pointer; }
+.rd-who { display: block; height: var(--h); width: calc(var(--h) * .588); overflow: visible; transition: transform .45s var(--ds-ease); }
+/* الوجوه باتجاه السير: الصفّان الأول والأخير نحو النهاية، والأوسط عكسهما */
+[dir="rtl"] .rd-stop:not(.is-team) .rd-who use, [dir="ltr"] .is-team .rd-who use { transform: scaleX(-1); }
+.rd-crowd { display: flex; margin-bottom: 3.2cqw; }
+.rd-cap { width: 12cqw; }
+.rd-chip { display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 6px 12px 6px 14px; border: 1.5px solid var(--ds-surface); border-radius: var(--ds-radius-lg); background: var(--ds-surface); box-shadow: 0 10px 24px -14px rgba(30, 58, 138, .55); text-align: start; white-space: nowrap; transition: background-color var(--ds-dur) ease, color var(--ds-dur) ease, border-color var(--ds-dur) ease; }
+.rd-n { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--ds-brand-600); color: #fff; font-family: var(--ds-font-display); font-style: normal; font-size: 14px; font-weight: 800; line-height: 1; }
+.rd-text { display: flex; flex-direction: column; }
+.rd-chip b { font-family: var(--ds-font-display); font-size: 16px; font-weight: 800; line-height: 1.35; }
+.rd-chip small { font-size: 13px; line-height: 1.4; color: var(--ds-ink-mute); transition: color var(--ds-dur) ease; }
+.rd-chip.is-plain { min-height: 40px; background: transparent; border-color: transparent; box-shadow: none; padding-block: 0; }
+.rd-chip.is-plain b { font-size: 14.5px; color: var(--ds-brand-900); }
+.rd-go { flex: none; margin-inline-start: 4px; font-size: 20px; color: var(--ds-brand-600); }
+button.rd-role:hover .rd-chip, button.rd-role:focus-visible .rd-chip, .rd-role.is-busy .rd-chip { background: var(--ds-brand-600); border-color: var(--ds-brand-600); color: #fff; }
+button.rd-role:hover :is(small, .rd-go), button.rd-role:focus-visible :is(small, .rd-go), .rd-role.is-busy :is(small, .rd-go) { color: #fff; }
+button.rd-role:hover .rd-n, button.rd-role:focus-visible .rd-n, .rd-role.is-busy .rd-n { background: #fff; color: var(--ds-brand-700); }
+button.rd-role:focus-visible { outline: 0; }
+button.rd-role:focus-visible .rd-chip { outline: 2px solid var(--ds-brand-600); outline-offset: 3px; }
+button.rd-role:hover .rd-who, button.rd-role:focus-visible .rd-who { animation: rd-hop .5s var(--ds-ease); }
+@keyframes rd-hop { 40% { transform: translateY(-12%); } }
+button.rd-role:disabled { cursor: default; }
+button.rd-role:disabled:not(.is-busy) { opacity: .5; }
+.rd-role.is-busy .rd-go { width: 20px; height: 20px; border: 2px solid rgba(255, 255, 255, .4); border-top-color: #fff; border-radius: 50%; animation: lg-spin .7s linear infinite; }
+.rd-role.is-busy .rd-go::before { content: none; }
 @keyframes lg-spin { to { rotate: 360deg; } }
-.lg-or { display: none; }
 
-@media (min-width: 860px) {
-    .has-demo .lg-panels { display: grid; grid-template-columns: 1fr 1fr; }
-    .has-demo .lg-demo { border-inline-end: 1px solid var(--ds-border); }
+/* لابتوب صغير: البطاقات أضيق كي لا تلمس الشخصيات */
+@media (max-width: 1279.98px) {
+    .lg-scene { padding: 32px; }
+    .rd-chip { gap: 8px; min-height: 46px; padding: 4px 10px; }
+    .rd-chip b { font-size: 14.5px; }
+    .rd-chip small { font-size: 12px; }
+    .rd-n { width: 24px; height: 24px; font-size: 13px; }
+    .rd-role .rd-chip .rd-go { display: none; }
+    .rd-role.is-busy .rd-chip .rd-go { display: block; }
 }
 
-/* ---- الجوال: الأدوار الثلاثة صفّاً واحداً، والحساب تحتها مباشرة ---- */
-@media (max-width: 859.98px) {
-    .lg-col.has-demo { max-width: 480px; }
-    .lg-demo { padding: 24px 24px 28px; text-align: center; }
-    .lg-demo h2 { font-size: 18px; }
-    .lg-demo-lead { margin-bottom: 16px; }
-    .lg-roles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .lg-role { flex-direction: column; gap: 0; min-height: 0; padding: 0; text-align: center; }
-    .lg-who { width: 100%; height: 76px; }
-    .lg-who svg { height: 72px; transform: translateY(6px); }
-    .lg-role-text { width: 100%; padding: 8px 4px; }
-    .lg-role-text b { font-size: 14px; }
-    .lg-role-text small, .lg-role .lg-go { display: none; }
-    .lg-role.is-busy .lg-go { display: block; margin-bottom: 8px; }
-    .lg-or { display: flex; justify-content: center; margin: -14px 0 0; }
-    .lg-or span { padding: 4px 16px; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-pill); background: var(--ds-surface); font-size: 13px; font-weight: 600; line-height: 18px; color: var(--ds-ink-soft); }
+/* ---- التابلت والجوال ---- */
+@media (max-width: 1023.98px) {
+    .lg-wrap { display: flex; flex-direction: column; max-width: 520px; margin-inline: auto; }
+    .lg-top { order: 0; padding: 0 0 12px; }
+    .lg-scene { order: 1; padding: 20px 16px 28px; border-radius: var(--ds-radius-xl); text-align: center; }
+    /* بلا تجربة: شريط رفيع من الطريق وشخصياته، بلا كلام فوق النموذج */
+    .lg-wrap:not(.has-demo) .lg-scene { padding: 16px 16px 24px; }
+    .lg-wrap:not(.has-demo) :is(.lg-scene-head, .rd-chip) { display: none; }
+    .lg-wrap:not(.has-demo) .rd { margin: 0; }
+    .lg-scene-head h2 { font-size: 20px; margin-bottom: 4px; }
+    .lg-scene-head p { font-size: 14px; }
+    /* طريق مستقيم من حافة إلى حافة */
+    .rd { --h: 88px; width: 100%; aspect-ratio: auto; margin: 16px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .rd::before { content: ""; position: absolute; inset-inline: -24px; top: 76px; height: 22px; border-block: 2px solid var(--ds-brand-300); background: linear-gradient(var(--ds-brand-600), var(--ds-brand-600)) center / 100% 5px no-repeat var(--ds-surface); }
+    .rd-stop, [dir="rtl"] .rd-stop { --h: 88px; position: relative; inset: auto; translate: none; align-items: stretch; }
+    .rd-role { width: 100%; height: 100%; gap: 20px; }
+    .rd-chip { flex: 1; width: 100%; min-height: 56px; padding: 6px 4px; white-space: normal; justify-content: center; text-align: center; border-radius: var(--ds-radius-md); }
+    .rd-svg, .rd .is-team, .rd .is-end, .rd .rd-n, .rd-role .rd-chip .rd-go { display: none; }
+    .rd-chip b { font-size: 15px; }
+    .rd-chip small { font-size: 12px; }
+    .rd-role.is-busy .rd-text { display: none; }
+    .rd-role.is-busy .rd-chip .rd-go { display: block; margin: 0; }
+
+    .has-demo .lg-or { order: 2; display: flex; justify-content: center; position: relative; margin: -15px 0 0; }
+    .lg-or span { padding: 4px 16px; border: 1px solid var(--ds-border); border-radius: var(--ds-radius-pill); background: var(--ds-surface); font-size: 13.5px; font-weight: 600; line-height: 20px; color: var(--ds-ink-soft); }
+    .lg-sign { order: 3; align-self: stretch; max-width: none; padding: 32px 0 16px; }
     .has-demo .lg-sign { padding-top: 16px; }
     /* «أو ادخل بحسابك» يقوم مقام العنوان، ويبقى العنوان لقارئ الشاشة */
     .has-demo .lg-sign h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .has-demo .lg-lead { display: none; }
+    .lg-page .form-control, .lg-page .btn-login { height: 50px; }
+    .lg-foot { order: 4; margin-top: auto; padding: 0; }
 }
 @media (max-width: 575.98px) {
-    .lg-page { padding: 16px 16px max(16px, env(safe-area-inset-bottom)); }
-    .lg-top { padding: 12px 16px; }
-    .lg-sign { padding: 24px 16px 16px; }
-    .lg-demo { padding: 16px 16px 28px; }
-    .lg-foot { justify-content: center; text-align: center; flex-direction: column; }
+    .auth-body.lg-page { padding: 12px 16px max(12px, env(safe-area-inset-bottom)); }
+    .lg-foot { justify-content: center; text-align: center; }
 }
+@media (max-width: 359.98px) { .rd-chip b { font-size: 13.5px; } }
 @media (prefers-reduced-motion: reduce) {
-    .lg-card { animation: none; }
-    .lg-who svg, .lg-go { transition: none; }
+    .lg-sign, .rd-stop, .rd-done, button.rd-role .rd-who { animation: none !important; }
+    .rd-done { transition: none; }
 }

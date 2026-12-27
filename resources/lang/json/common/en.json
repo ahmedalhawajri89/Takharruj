@@ -479,9 +479,14 @@
     "تخطَّ": "Skip",
     ":n من :total": ":n of :total",
     "جولة تعريفية": "Welcome tour",
-    "اختر دوراً وتجوّل في لوحته ببيانات تجريبية.": "Pick a role and look around its dashboard with sample data.",
     "أو ادخل بحسابك": "Or sign in to your account",
     "سنفتح لك لوحتك حسب دورك.": "We’ll open the right dashboard for your role.",
     "زر الأحرف الكبيرة (Caps Lock) مفعّل.": "Caps Lock is on.",
-    "ليس لديك حساب؟ إدارة القسم هي من تنشئ الحسابات.": "No account? Your department creates them."
+    "ليس لديك حساب؟ إدارة القسم هي من تنشئ الحسابات.": "No account? Your department creates them.",
+    "اختر شخصية وادخل لوحتها ببيانات تجريبية.": "Pick a person and step into their dashboard, with sample data.",
+    "يقدّم مشروعه": "Submits the project",
+    "يوافق ويتابع": "Approves and guides",
+    "ينظّم المناقشات": "Plans the defenses",
+    "من تقديم الطلب إلى يوم المناقشة": "From the first request to defense day",
+    "كل مشروع تخرّج يمرّ بهذه المحطّات، وتتابعه هنا خطوة بخطوة.": "Every graduation project passes these stops. Follow yours here, step by step."
 }

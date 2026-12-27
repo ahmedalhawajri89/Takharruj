@@ -6,7 +6,6 @@
     أزرق متصل، والقادم متقطّع رمادي، ونقطة ضوء تسري عليه.
     الإحداثيات بنظام 1440×900 والمحطّات بنسبها المئوية نفسها؛ في LTR
     يُعكس الرسم والمحطّات معاً (inset-inline-start).
-    pathOnly: المنحنى وحده بلا محطّات ولا مشاة (بطاقة الدخول العريضة تغطّيهم).
 --}}
 <div class="auth-path" aria-hidden="true">
     <span class="auth-grid"></span>
@@ -27,7 +26,6 @@
         </circle>
     </svg>
 
-    @unless ($pathOnly ?? false)
     @foreach ([
         ['n' => 1, 'x' => 14.6, 'y' => 33.3, 'state' => 'done', 'label' => __('تقديم الطلب'),   'side' => 'below'],
         ['n' => 2, 'x' => 26.4, 'y' => 67.8, 'state' => 'done', 'label' => __('موافقة المشرف'), 'side' => 'below'],
@@ -50,14 +48,12 @@
             </span>
         </span>
     @endforeach
-    @endunless
 
     {{-- شخصيات الصفحة الرئيسية على المسار نفسه: الفريق يمشي من الحافة حتى
          المشرف الواقف عند «موافقة المشرف»، واللجنة تنتظر عند «المناقشة».
          المواضع تُحسب على المنحنى في public/js/auth-cast.js. الـ defs داخل
          ‎.auth-path‎ لتتحرّك الأرجل حين يحمل الصنف is-walking. --}}
     <svg class="cast-defs" width="0" height="0" focusable="false"><defs>@include('partials.cast')</defs></svg>
-    @unless ($pathOnly ?? false)
     <div class="auth-cast" data-auth-cast data-route="{{ $route }}">
         <svg class="cast-actor is-supervisor" data-near="1060,610" data-dt=".045" viewBox="-30 -98 60 102"><use href="#hj-supervisor" /></svg>
         <svg class="cast-actor is-committee" data-near="200,600" data-dt="-.022" viewBox="-44 -70 88 74"><use href="#hj-committee" /></svg>
@@ -68,6 +64,5 @@
             @endforeach
         </div>
     </div>
-    @endunless
 </div>
 <script src="{{ asset('js/auth-cast.js') }}?v={{ filemtime(public_path('js/auth-cast.js')) }}" defer></script>
