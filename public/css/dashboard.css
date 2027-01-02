@@ -9667,6 +9667,7 @@ a.df-title:hover { color: var(--ds-accent); }
 }
 @media (max-width: 640px) {
     .df-slot { grid-template-columns: 64px minmax(0, 1fr); }
+    .dsv-slot > .btn { grid-column: 1 / -1; }
     .df-actions { grid-column: 1 / -1; justify-content: flex-end; }
     .df-committee { grid-template-columns: 1fr; }
     .df-link-row { flex-direction: column; }
