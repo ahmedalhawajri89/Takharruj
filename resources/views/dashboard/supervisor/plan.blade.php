@@ -199,7 +199,8 @@
                                                 $label = ['done' => __('أنجزت'), 'submitted' => __('بانتظار مراجعتك'), 'revision' => __('مطلوب تعديل'), 'late' => __('متأخّرة'), 'open' => __('جارية'), 'missing' => __('لم تصلها')][$state];
                                                 // اسم القائد لا عنوان المشروع: العناوين المتشابهة تتطابق حين تُقصّ
                                                 $leader = $project->group->first()?->student?->name;
-                                                $teamName = $leader ? __('فريق :name', ['name' => implode(' ', array_slice(preg_split('/\s+/u', trim($leader)), 0, 2))]) : \Illuminate\Support\Str::limit($project->title, 22);
+                                                // <bdi>: اسم عربي داخل جملة إنجليزية، وبدونه تقفز 's إلى الجهة الأخرى
+                                                $teamName = $leader ? new \Illuminate\Support\HtmlString(__('فريق :name', ['name' => '<bdi>'.e(implode(' ', array_slice(preg_split('/\s+/u', trim($leader)), 0, 2))).'</bdi>'])) : \Illuminate\Support\Str::limit($project->title, 22);
                                             @endphp
                                             <a href="{{ route('supervisor.projects.show', $project->id) }}#milestones"
                                                 class="stage-pill is-{{ $state }}" title="{{ $project->title }}, {{ $label }}">
