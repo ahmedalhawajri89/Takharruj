@@ -44,7 +44,7 @@ class Demo
         };
     }
 
-    /** مشروع العرض: مكتمل وله مناقشة مجدولة، وإلا أكثر المشاريع المقبولة نشاطاً */
+    /** مشروع العرض: أول ما له مناقشة مجدولة (بترتيب ثابت، فلخطة مشرفه مراحل في اللقطة)، وإلا أكثر المشاريع المقبولة نشاطاً */
     public static function showcase(): ?Project
     {
         $semester = \App\Models\Semester::current();
@@ -52,7 +52,7 @@ class Demo
             ->when($semester, fn ($q) => $q->where('semester_id', $semester->id));
 
         $withDefense = DefenseScheduler::enabled()
-            ? $base()->whereHas('defense', fn ($q) => $q->where('status', Defense::SCHEDULED))->first()
+            ? $base()->whereHas('defense', fn ($q) => $q->where('status', Defense::SCHEDULED))->orderBy('id')->first()
             : null;
 
         return $withDefense
